@@ -1,0 +1,38 @@
+﻿Build started 28.02.2024 18:32:21.
+     1>Project "D:\ProjectsPAPS\Lab1\AssemblyFiles\Windows\VisualStudio_10\Lab1UnitTest.vcxproj" on node 2 (build target(s)).
+     1>InitializeBuildStatus:
+         Creating "Lab1UnitTest\StaticDebug\Lab1UnitTest.unsuccessfulbuild" because "AlwaysCreate" was specified.
+       ClCompile:
+         All outputs are up-to-date.
+       Link:
+         C:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\bin\link.exe /ERRORREPORT:PROMPT /OUT:"D:\ProjectsPAPS\Lab1\AssemblyFiles\Windows\VisualStudio_10\Lab1UnitTest\StaticDebug\Lab1UnitTest.exe" /INCREMENTAL:NO /NOLOGO /LIBPATH:..\..\..\BuildFiles\Windows\x86\StaticDebug\ /LIBPATH:"C:\Users\Я\Desktop\ПАПС\Eco.Framework_20230409\Eco.Framework\Eco.InterfaceBus1\BuildFiles\Windows\x86\StaticRelease\\" /LIBPATH:"C:\Users\Я\Desktop\ПАПС\Eco.Framework_20230409\Eco.Framework\Eco.System1\BuildFiles\Windows\x86\StaticRelease\\" /LIBPATH:"C:\Users\Я\Desktop\ПАПС\Eco.Framework_20230409\Eco.Framework\Eco.MemoryManager1\BuildFiles\Windows\x86\StaticRelease\\" /LIBPATH:"C:\Users\Я\Desktop\ПАПС\Eco.Framework_20230409\Eco.Framework\Eco.FileSystemManagement1\BuildFiles\Windows\x86\StaticRelease\\" 6A790BC01B17422E8EC49709230C1905.lib 20F688758265438A98B3B874F2D478A1.lib 00000000000000000000000042757331.lib 0000000000000000000000004D656D31.lib 00000000000000000000000000000100.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib /MANIFEST /ManifestFile:"Lab1UnitTest\StaticDebug\Lab1UnitTest.exe.intermediate.manifest" /MANIFESTUAC:"level='asInvoker' uiAccess='false'" /DEBUG /PDB:"D:\ProjectsPAPS\Lab1\AssemblyFiles\Windows\VisualStudio_10\Lab1UnitTest\StaticDebug\Lab1UnitTest.pdb" /SUBSYSTEM:CONSOLE /TLBID:1 /DYNAMICBASE /NXCOMPAT /IMPLIB:"D:\ProjectsPAPS\Lab1\AssemblyFiles\Windows\VisualStudio_10\Lab1UnitTest\StaticDebug\Lab1UnitTest.lib" /MACHINE:X86 Lab1UnitTest\StaticDebug\Lab1.obj
+     1>Lab1.obj : warning LNK4075: ignoring '/EDITANDCONTINUE' due to '/INCREMENTAL:NO' specification
+         00000000000000000000000000000100.lib(CEcoSystem1EntryPoint.obj) : MSIL .netmodule or module compiled with /GL found; restarting link with /LTCG; add /LTCG to the link command line to improve linker performance
+     1>Lab1.obj : warning LNK4075: ignoring '/EDITANDCONTINUE' due to '/INCREMENTAL:NO' specification
+     1>LIBCMTD.lib(crt0init.obj) : warning LNK4098: defaultlib 'libcmt.lib' conflicts with use of other libs; use /NODEFAULTLIB:library
+         Generating code
+         Finished generating code
+     1>00000000000000000000000000000100.lib(CEcoSystem1EntryPoint.obj) : warning LNK4204: 'D:\ProjectsPAPS\Lab1\AssemblyFiles\Windows\VisualStudio_10\Lab1UnitTest\StaticDebug\vc100.pdb' is missing debugging information for referencing module; linking object as if no debug info
+     1>00000000000000000000000000000100.lib(CEcoSystem1.obj) : warning LNK4204: 'D:\ProjectsPAPS\Lab1\AssemblyFiles\Windows\VisualStudio_10\Lab1UnitTest\StaticDebug\vc100.pdb' is missing debugging information for referencing module; linking object as if no debug info
+     1>00000000000000000000000000000100.lib(CEcoFileSystemManagement1Factory.obj) : warning LNK4204: 'D:\ProjectsPAPS\Lab1\AssemblyFiles\Windows\VisualStudio_10\Lab1UnitTest\StaticDebug\vc100.pdb' is missing debugging information for referencing module; linking object as if no debug info
+     1>00000000000000000000000000000100.lib(CEcoMemoryManager1Factory.obj) : warning LNK4204: 'D:\ProjectsPAPS\Lab1\AssemblyFiles\Windows\VisualStudio_10\Lab1UnitTest\StaticDebug\vc100.pdb' is missing debugging information for referencing module; linking object as if no debug info
+     1>00000000000000000000000000000100.lib(CEcoInterfaceBus1Factory.obj) : warning LNK4204: 'D:\ProjectsPAPS\Lab1\AssemblyFiles\Windows\VisualStudio_10\Lab1UnitTest\StaticDebug\vc100.pdb' is missing debugging information for referencing module; linking object as if no debug info
+     1>00000000000000000000000000000100.lib(CEcoFileSystemManagement1.obj) : warning LNK4204: 'D:\ProjectsPAPS\Lab1\AssemblyFiles\Windows\VisualStudio_10\Lab1UnitTest\StaticDebug\vc100.pdb' is missing debugging information for referencing module; linking object as if no debug info
+     1>00000000000000000000000000000100.lib(CEcoMemoryManager1.obj) : warning LNK4204: 'D:\ProjectsPAPS\Lab1\AssemblyFiles\Windows\VisualStudio_10\Lab1UnitTest\StaticDebug\vc100.pdb' is missing debugging information for referencing module; linking object as if no debug info
+     1>00000000000000000000000000000100.lib(CEcoInterfaceBus1.obj) : warning LNK4204: 'D:\ProjectsPAPS\Lab1\AssemblyFiles\Windows\VisualStudio_10\Lab1UnitTest\StaticDebug\vc100.pdb' is missing debugging information for referencing module; linking object as if no debug info
+     1>00000000000000000000000000000100.lib(CEcoFileManager1.obj) : warning LNK4204: 'D:\ProjectsPAPS\Lab1\AssemblyFiles\Windows\VisualStudio_10\Lab1UnitTest\StaticDebug\vc100.pdb' is missing debugging information for referencing module; linking object as if no debug info
+     1>00000000000000000000000000000100.lib(CEcoDirectoryManager1.obj) : warning LNK4204: 'D:\ProjectsPAPS\Lab1\AssemblyFiles\Windows\VisualStudio_10\Lab1UnitTest\StaticDebug\vc100.pdb' is missing debugging information for referencing module; linking object as if no debug info
+     1>00000000000000000000000000000100.lib(CEcoMemoryAllocator1.obj) : warning LNK4204: 'D:\ProjectsPAPS\Lab1\AssemblyFiles\Windows\VisualStudio_10\Lab1UnitTest\StaticDebug\vc100.pdb' is missing debugging information for referencing module; linking object as if no debug info
+     1>00000000000000000000000000000100.lib(CEcoFile1.obj) : warning LNK4204: 'D:\ProjectsPAPS\Lab1\AssemblyFiles\Windows\VisualStudio_10\Lab1UnitTest\StaticDebug\vc100.pdb' is missing debugging information for referencing module; linking object as if no debug info
+     1>00000000000000000000000000000100.lib(CEcoDirectoryInfo1.obj) : warning LNK4204: 'D:\ProjectsPAPS\Lab1\AssemblyFiles\Windows\VisualStudio_10\Lab1UnitTest\StaticDebug\vc100.pdb' is missing debugging information for referencing module; linking object as if no debug info
+         Lab1UnitTest.vcxproj -> D:\ProjectsPAPS\Lab1\AssemblyFiles\Windows\VisualStudio_10\Lab1UnitTest\StaticDebug\Lab1UnitTest.exe
+       Manifest:
+         C:\Program Files (x86)\Microsoft SDKs\Windows\v7.0A\bin\mt.exe /nologo /verbose /outputresource:"D:\ProjectsPAPS\Lab1\AssemblyFiles\Windows\VisualStudio_10\Lab1UnitTest\StaticDebug\Lab1UnitTest.exe;#1" /manifest Lab1UnitTest\StaticDebug\Lab1UnitTest.exe.intermediate.manifest
+       FinalizeBuildStatus:
+         Deleting file "Lab1UnitTest\StaticDebug\Lab1UnitTest.unsuccessfulbuild".
+         Touching "Lab1UnitTest\StaticDebug\Lab1UnitTest.lastbuildstate".
+     1>Done Building Project "D:\ProjectsPAPS\Lab1\AssemblyFiles\Windows\VisualStudio_10\Lab1UnitTest.vcxproj" (build target(s)).
+
+Build succeeded.
+
+Time Elapsed 00:00:01.87

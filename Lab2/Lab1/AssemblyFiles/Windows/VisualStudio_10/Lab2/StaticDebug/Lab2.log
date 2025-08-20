@@ -1,0 +1,20 @@
+﻿Build started 17.03.2024 21:03:16.
+     1>Project "D:\ProjectsPAPS\Lab1\AssemblyFiles\Windows\VisualStudio_10\Lab2.vcxproj" on node 2 (build target(s)).
+     1>InitializeBuildStatus:
+         Creating "Lab2\StaticDebug\Lab2.unsuccessfulbuild" because "AlwaysCreate" was specified.
+       ClCompile:
+         C:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\bin\CL.exe /c /I..\..\..\HeaderFiles /I..\..\..\SharedFiles /I"C:\Users\Я\Desktop\ПАПС\Eco.Framework_20230409\Eco.Framework\Eco.Core1\SharedFiles" /I"C:\Users\Я\Desktop\ПАПС\Eco.Framework_20230409\Eco.Framework\Eco.InterfaceBus1\SharedFiles" /I"C:\Users\Я\Desktop\ПАПС\Eco.Framework_20230409\Eco.Framework\Eco.System1\SharedFiles" /I"C:\Users\Я\Desktop\ПАПС\Eco.Framework_20230409\Eco.Framework\Eco.MemoryManager1\SharedFiles" /I"C:\Users\Я\Desktop\ПАПС\Eco.Framework_20230409\Eco.Framework\Eco.FileSystemManagement1\SharedFiles" /I"C:\Users\Я\Desktop\ПАПС\Eco.Framework_20230409\Eco.Framework\Eco.List1\SharedFiles" /ZI /nologo /W3 /WX- /Od /Oy- /D WIN32 /D _DEBUG /D _WINDOWS /D ECO_WINDOWS /D ECO_WIN32 /D UGUID_UTILITY /D ECO_LIB /D _UNICODE /D UNICODE /Gm /EHsc /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Fo"Lab2\StaticDebug\\" /Fd"Lab2\StaticDebug\vc100.pdb" /Gz /TC /analyze- /errorReport:prompt ..\..\..\SourceFiles\CLab2.c
+         CLab2.c
+     1>C:\Program Files (x86)\MSBuild\Microsoft.Cpp\v4.0\Microsoft.CppBuild.targets(1151,5): warning MSB8012: TargetPath(D:\ProjectsPAPS\Lab1\AssemblyFiles\Windows\VisualStudio_10\Lab2\StaticDebug\C4DF36866565432895ECBFFA88DE97BD.lib) does not match the Library's OutputFile property value (D:\ProjectsPAPS\Lab1\BuildFiles\Windows\x86\StaticDebug\C4DF36866565432895ECBFFA88DE97BD.lib). This may cause your project to build incorrectly. To correct this, please make sure that $(OutDir), $(TargetName) and $(TargetExt) property values match the value specified in %(Lib.OutputFile).
+       Lib:
+         C:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\bin\Lib.exe /OUT:"..\..\..\BuildFiles\Windows\x86\StaticDebug\C4DF36866565432895ECBFFA88DE97BD.lib" /NOLOGO Lab2\StaticDebug\CLab2.obj
+         Lab2\StaticDebug\CLab2Factory.obj
+         Lab2.vcxproj -> D:\ProjectsPAPS\Lab1\AssemblyFiles\Windows\VisualStudio_10\Lab2\StaticDebug\C4DF36866565432895ECBFFA88DE97BD.lib
+       FinalizeBuildStatus:
+         Deleting file "Lab2\StaticDebug\Lab2.unsuccessfulbuild".
+         Touching "Lab2\StaticDebug\Lab2.lastbuildstate".
+     1>Done Building Project "D:\ProjectsPAPS\Lab1\AssemblyFiles\Windows\VisualStudio_10\Lab2.vcxproj" (build target(s)).
+
+Build succeeded.
+
+Time Elapsed 00:00:01.35

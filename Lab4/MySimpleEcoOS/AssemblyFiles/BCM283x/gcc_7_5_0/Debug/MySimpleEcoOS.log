@@ -1,0 +1,19 @@
+﻿Build started 16.05.2024 19:15:51.
+     1>Project "D:\Eco.Lab4\MySimpleEcoOS\AssemblyFiles\BCM283x\gcc_7_5_0\MySimpleEcoOS.vcxproj" on node 2 (build target(s)).
+     1>Build:
+         make
+         D:\toolchain\\gcc-linaro-7.5.0\\bin\\aarch64-elf-gcc -Wall -std=gnu89 -Wno-missing-braces -march=armv8-a+simd -mtune=cortex-a53 -mstrict-align -fno-tree-loop-vectorize -fno-tree-slp-vectorize -DECO_LIB -DECO_BCM283X -DUGUID_UTILITY -I ..\\..\\..\\HeaderFiles -I ..\\..\\..\\SharedFiles -I ..\\..\\..\\..\\Eco.TaskScheduler1Lab\\SharedFiles -I D:\Eco.Framework\\Eco.IPCC.Mailbox1\\SharedFiles -I D:\Eco.Framework\\Eco.CGI1\\SharedFiles -I D:\Eco.Framework\\Eco.VFB1\\SharedFiles -I D:\Eco.Framework\\Eco.Core1\\SharedFiles -I D:\Eco.Framework\\Eco.InterfaceBus1\\SharedFiles -I D:\Eco.Framework\\Eco.Timer1\\SharedFiles -I D:\Eco.Framework\\Eco.InterruptController1\\SharedFiles -I D:\Eco.Framework\\Eco.TaskScheduler1\\SharedFiles -I D:\Eco.Framework\\Eco.MemoryManager1\\SharedFiles -I D:\Eco.Framework\\Eco.FileSystemManagement1\\SharedFiles -I D:\Eco.Framework\\Eco.StdLib.C89\\SharedFiles -I D:\Eco.Framework\\Eco.String1\\SharedFiles -nostartfiles -ffreestanding -fno-asynchronous-unwind-tables -fomit-frame-pointer  -Wl,-Map,kernel.map -Wl,-T,startup.ld   -o kernel.elf ..\\..\\..\\SourceFiles\\MySimpleEcoOS.c ..\\..\\..\\SourceFiles\\entry.S -static -L ..\\..\\..\\BuildFiles\\BCM283x\\arm64-v8a\\StaticRelease -L ..\\..\\..\\..\\Eco.TaskScheduler1Lab\\BuildFiles\\BCM283x\\arm64-v8a\\StaticRelease -L D:\Eco.Framework\\Eco.IPCC.Mailbox1\\BuildFiles\\BCM283x\\arm64-v8a\\StaticRelease -L D:\Eco.Framework\\Eco.VFB1\\BuildFiles\\BCM283x\\arm64-v8a\\StaticRelease -L D:\Eco.Framework\\Eco.Timer1\\BuildFiles\\BCM283x\\arm64-v8a\\StaticRelease -L D:\Eco.Framework\\Eco.InterruptController1\\BuildFiles\\BCM283x\\arm64-v8a\\StaticRelease -L D:\Eco.Framework\\Eco.InterfaceBus1\\BuildFiles\\BCM283x\\arm64-v8a\\StaticRelease -L D:\Eco.Framework\\Eco.TaskScheduler1\\BuildFiles\\BCM283x\\arm64-v8a\\StaticRelease -L D:\Eco.Framework\\Eco.FileSystemManagement1\\BuildFiles\\BCM283x\\arm64-v8a\\StaticRelease -L D:\Eco.Framework\\Eco.MemoryManager1\\BuildFiles\\BCM283x\\arm64-v8a\\StaticRelease -L D:\Eco.Framework\\Eco.String1\\BuildFiles\\BCM283x\\arm64-v8a\\StaticRelease -L D:\Eco.Framework\\Eco.StdLib.C89\\BuildFiles\\BCM283x\\arm64-v8a\\StaticRelease -l0000000000000000000000004D656D31 -lF10BC39A4F2143CF8A1E104650A2C302 -l84CC0A7DBABD44EEBE749C9A8312D37E -l902ABA722D34417BB714322CC761620F -l8DB93F3DF5B947D4A67F7C100B569723 -l939B1DCDB6404F7D9C072291AF252188 -l00000000000000000000000042757331 -l00000000000000000000000053544431 -lc -lm -lgcc  
+         ..\..\..\SourceFiles\MySimpleEcoOS.c: In function 'EcoMain':
+         ..\..\..\SourceFiles\MySimpleEcoOS.c:322:45: warning: passing argument 2 of 'pITimer->pVTbl->set_IrqHandler' from incompatible pointer type [-Wincompatible-pointer-types]
+              pITimer->pVTbl->set_IrqHandler(pITimer, TimerHandler);
+                                                      ^~~~~~~~~~~~
+         ..\..\..\SourceFiles\MySimpleEcoOS.c:322:45: note: expected 'void **' but argument is of type 'void (*)(void)'
+     1>d:/toolchain/gcc-linaro-7.5.0/bin/../lib/gcc/aarch64-elf/7.5.0/../../../../aarch64-elf/bin/ld.exe : warning : .note.gnu.build-id section discarded, --build-id ignored.
+         D:\toolchain\\gcc-linaro-7.5.0\\bin\\aarch64-elf-objdump -d kernel.elf > kernel.list
+         D:\toolchain\\gcc-linaro-7.5.0\\bin\\aarch64-elf-objcopy kernel.elf -O binary kernel8.img
+         D:\toolchain\\gcc-linaro-7.5.0\\bin\\aarch64-elf-nm -n kernel.elf > kernel.map
+     1>Done Building Project "D:\Eco.Lab4\MySimpleEcoOS\AssemblyFiles\BCM283x\gcc_7_5_0\MySimpleEcoOS.vcxproj" (build target(s)).
+
+Build succeeded.
+
+Time Elapsed 00:00:02.57

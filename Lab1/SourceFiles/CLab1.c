@@ -1,0 +1,352 @@
+﻿/*
+ * <кодировка символов>
+ *   Cyrillic (UTF-8 with signature) - Codepage 65001
+ * </кодировка символов>
+ *
+ * <сводка>
+ *   CLab1_230C1905
+ * </сводка>
+ *
+ * <описание>
+ *   Данный исходный код описывает реализацию интерфейсов CLab1_230C1905
+ * </описание>
+ *
+ * <автор>
+ *   Copyright (c) 2018 Vladimir Bashev. All rights reserved.
+ * </автор>
+ *
+ */
+
+#include "IEcoSystem1.h"
+#include "IEcoInterfaceBus1.h"
+#include "IEcoInterfaceBus1MemExt.h"
+#include "CLab1.h"
+
+/*
+ *
+ * <сводка>
+ *   Функция QueryInterface
+ * </сводка>
+ *
+ * <описание>
+ *   Функция QueryInterface для интерфейса ILab1
+ * </описание>
+ *
+ */
+int16_t ECOCALLMETHOD CLab1_230C1905_QueryInterface(/* in */ struct ILab1* me, /* in */ const UGUID* riid, /* out */ void** ppv) {
+    CLab1_230C1905* pCMe = (CLab1_230C1905*)me;
+
+    /* Проверка указателей */
+    if (me == 0 || ppv == 0) {
+        return -1;
+    }
+
+    /* Проверка и получение запрошенного интерфейса */
+    if ( IsEqualUGUID(riid, &IID_ILab1) ) {
+        *ppv = &pCMe->m_pVTblILab1;
+        pCMe->m_pVTblILab1->AddRef((ILab1*)pCMe);
+    }
+    else if ( IsEqualUGUID(riid, &IID_IEcoUnknown) ) {
+        *ppv = &pCMe->m_pVTblILab1;
+        pCMe->m_pVTblILab1->AddRef((ILab1*)pCMe);
+    }
+    else {
+        *ppv = 0;
+        return -1;
+    }
+    return 0;
+}
+
+/*
+ *
+ * <сводка>
+ *   Функция AddRef
+ * </сводка>
+ *
+ * <описание>
+ *   Функция AddRef для интерфейса ILab1
+ * </описание>
+ *
+ */
+uint32_t ECOCALLMETHOD CLab1_230C1905_AddRef(/* in */ struct ILab1* me) {
+    CLab1_230C1905* pCMe = (CLab1_230C1905*)me;
+
+    /* Проверка указателя */
+    if (me == 0 ) {
+        return -1;
+    }
+
+    return ++pCMe->m_cRef;
+}
+
+/*
+ *
+ * <сводка>
+ *   Функция Release
+ * </сводка>
+ *
+ * <описание>
+ *   Функция Release для интерфейса ILab1
+ * </описание>
+ *
+ */
+uint32_t ECOCALLMETHOD CLab1_230C1905_Release(/* in */ struct ILab1* me) {
+    CLab1_230C1905* pCMe = (CLab1_230C1905*)me;
+
+    /* Проверка указателя */
+    if (me == 0 ) {
+        return -1;
+    }
+
+    /* Уменьшение счетчика ссылок на компонент */
+    --pCMe->m_cRef;
+
+    /* В случае обнуления счетчика, освобождение данных экземпляра */
+    if ( pCMe->m_cRef == 0 ) {
+        deleteCLab1_230C1905((ILab1*)pCMe);
+        return 0;
+    }
+    return pCMe->m_cRef;
+}
+
+/*
+ *
+ * <сводка>
+ *   Функция MyFunction
+ * </сводка>
+ *
+ * <описание>
+ *   Функция
+ * </описание>
+ *
+ */
+
+void findLargestandSmallestNum(int32_t* arr, int32_t size, int32_t* SmN, int32_t* LgN) {
+
+    int32_t i;
+    int32_t largestNum = arr[0];
+	int32_t smallestNum = arr[0];
+
+    for (i = 1; i < size; i++) {
+        if (arr[i] > largestNum)
+            largestNum = arr[i];
+		if (arr[i] < smallestNum)
+			smallestNum = arr[i];
+    }
+	*SmN = smallestNum;
+	*LgN = largestNum;
+}
+
+void ECOCALLMETHOD CLab1_230C1905_qsort(/* in */ struct ILab1* me, /* in | out */ int32_t* arr, /* in */ int32_t size) {
+    CLab1_230C1905* pCMe = (CLab1_230C1905*)me;
+    
+	int32_t largestNum;
+	int32_t smallestNum;
+	int32_t significantDigit = 1;
+	int32_t* semiSorted = 0;
+	int32_t i;
+	int32_t bucket[10] = {0};
+
+    semiSorted = (int32_t*)pCMe->m_pIMem->pVTbl->Alloc(pCMe->m_pIMem, sizeof(int32_t)*size);
+    findLargestandSmallestNum(arr, size, &smallestNum, &largestNum);
+	if (smallestNum < 0){
+		largestNum -= smallestNum;
+		for (i = 0; i < size; i++)
+            arr[i] -= smallestNum;
+	}
+
+    while (largestNum / significantDigit > 0) {
+
+        for (i=0;i<10;i++){
+			bucket[i]=0;
+		}
+
+        for (i = 0; i < size; i++)
+            bucket[(arr[i] / significantDigit) % 10]++;
+
+        for (i = 1; i < 10; i++)
+            bucket[i] += bucket[i - 1];
+
+        for (i = size - 1 ; i >= 0; i--)
+            semiSorted[--bucket[(arr[i] / significantDigit) % 10]] = arr[i];
+
+        for (i = 0; i < size; i++)
+            arr[i] = semiSorted[i];
+
+        significantDigit *= 10;
+    }
+
+	if (smallestNum < 0){
+		largestNum += smallestNum;
+		for (i = 0; i < size; i++)
+            arr[i] += smallestNum;
+	}
+	pCMe->m_pIMem->pVTbl->Free(pCMe->m_pIMem, semiSorted);
+}
+
+
+
+
+
+/*
+ *
+ * <сводка>
+ *   Функция Init
+ * </сводка>
+ *
+ * <описание>
+ *   Функция инициализации экземпляра
+ * </описание>
+ *
+ */
+int16_t ECOCALLMETHOD initCLab1_230C1905(/*in*/ struct ILab1* me, /* in */ struct IEcoUnknown *pIUnkSystem) {
+    CLab1_230C1905* pCMe = (CLab1_230C1905*)me;
+    IEcoInterfaceBus1* pIBus = 0;
+    int16_t result = -1;
+
+    /* Проверка указателей */
+    if (me == 0 ) {
+        return result;
+    }
+
+    /* Сохранение указателя на системный интерфейс */
+    pCMe->m_pISys = (IEcoSystem1*)pIUnkSystem;
+
+    /* Получение интерфейса для работы с интерфейсной шиной */
+    result = pCMe->m_pISys->pVTbl->QueryInterface(pCMe->m_pISys, &IID_IEcoInterfaceBus1, (void **)&pIBus);
+
+    /* Проверка указателей */
+    if (me == 0 ) {
+        return result;
+    }
+
+    /* Сохранение указателя на системный интерфейс */
+    pCMe->m_pISys = (IEcoSystem1*)pIUnkSystem;
+
+
+
+    /* Освобождение */
+    pIBus->pVTbl->Release(pIBus);
+	
+    return result;
+}
+
+/* Create Virtual Table ILab1 */
+ILab1VTbl g_x9885B66AA5E44FF09E30F702C69EF8B9VTbl_230C1905 = {
+    CLab1_230C1905_QueryInterface,
+    CLab1_230C1905_AddRef,
+    CLab1_230C1905_Release,
+    CLab1_230C1905_qsort
+};
+
+
+
+
+/*
+ *
+ * <сводка>
+ *   Функция Create
+ * </сводка>
+ *
+ * <описание>
+ *   Функция создания экземпляра
+ * </описание>
+ *
+ */
+int16_t ECOCALLMETHOD createCLab1_230C1905(/* in */ IEcoUnknown* pIUnkSystem, /* in */ IEcoUnknown* pIUnkOuter, /* out */ ILab1** ppILab1) {
+    int16_t result = -1;
+    IEcoSystem1* pISys = 0;
+    IEcoInterfaceBus1* pIBus = 0;
+    IEcoInterfaceBus1MemExt* pIMemExt = 0;
+    IEcoMemoryAllocator1* pIMem = 0;
+    CLab1_230C1905* pCMe = 0;
+    UGUID* rcid = (UGUID*)&CID_EcoMemoryManager1;
+	
+    /* Проверка указателей */
+    if (ppILab1 == 0 || pIUnkSystem == 0) {
+        return result;
+    }
+
+    /* Получение системного интерфейса приложения */
+    result = pIUnkSystem->pVTbl->QueryInterface(pIUnkSystem, &GID_IEcoSystem1, (void **)&pISys);
+
+    /* Проверка */
+    if (result != 0 && pISys == 0) {
+        return result;
+    }
+
+    /* Получение интерфейса для работы с интерфейсной шиной */
+    result = pISys->pVTbl->QueryInterface(pISys, &IID_IEcoInterfaceBus1, (void **)&pIBus);
+
+	/* Получение идентификатора компонента для работы с памятью */
+    result = pIBus->pVTbl->QueryInterface(pIBus, &IID_IEcoInterfaceBus1MemExt, (void**)&pIMemExt);
+    if (result == 0 && pIMemExt != 0) {
+        rcid = (UGUID*)pIMemExt->pVTbl->get_Manager(pIMemExt);
+        pIMemExt->pVTbl->Release(pIMemExt);
+    }
+
+    /* Получение интерфейса распределителя памяти */
+    pIBus->pVTbl->QueryComponent(pIBus, rcid, 0, &IID_IEcoMemoryAllocator1, (void**) &pIMem);
+
+    /* Проверка */
+    if (result != 0 && pIMem == 0) {
+        /* Освобождение системного интерфейса в случае ошибки */
+        pISys->pVTbl->Release(pISys);
+        return result;
+    }
+
+    /* Выделение памяти для данных экземпляра */
+    pCMe = (CLab1_230C1905*)pIMem->pVTbl->Alloc(pIMem, sizeof(CLab1_230C1905));
+
+    /* Сохранение указателя на системный интерфейс */
+    pCMe->m_pISys = pISys;
+
+    /* Сохранение указателя на интерфейс для работы с памятью */
+    pCMe->m_pIMem = pIMem;
+
+    /* Установка счетчика ссылок на компонент */
+    pCMe->m_cRef = 1;
+
+    /* Создание таблицы функций интерфейса ILab1 */
+    pCMe->m_pVTblILab1 = &g_x9885B66AA5E44FF09E30F702C69EF8B9VTbl_230C1905;
+
+    /* Инициализация данных */
+    pCMe->m_Name = 0;
+
+    /* Возврат указателя на интерфейс */
+    *ppILab1 = (ILab1*)pCMe;
+
+    /* Освобождение */
+    pIBus->pVTbl->Release(pIBus);
+
+    return 0;
+}
+
+/*
+ *
+ * <сводка>
+ *   Функция Delete
+ * </сводка>
+ *
+ * <описание>
+ *   Функция освобождения экземпляра
+ * </описание>
+ *
+ */
+void ECOCALLMETHOD deleteCLab1_230C1905(/* in */ ILab1* pILab1) {
+    CLab1_230C1905* pCMe = (CLab1_230C1905*)pILab1;
+    IEcoMemoryAllocator1* pIMem = 0;
+
+    if (pILab1 != 0 ) {
+        pIMem = pCMe->m_pIMem;
+        /* Освобождение */
+        if ( pCMe->m_Name != 0 ) {
+            pIMem->pVTbl->Free(pIMem, pCMe->m_Name);
+        }
+        if ( pCMe->m_pISys != 0 ) {
+            pCMe->m_pISys->pVTbl->Release(pCMe->m_pISys);
+        }
+        pIMem->pVTbl->Free(pIMem, pCMe);
+        pIMem->pVTbl->Release(pIMem);
+    }
+}

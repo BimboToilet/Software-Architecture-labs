@@ -1,0 +1,36 @@
+﻿Build started 27.04.2024 11:54:40.
+     1>Project "D:\ProjectsPAPS\Lab1\AssemblyFiles\Windows\VisualStudio_10\Lab1.vcxproj" on node 2 (build target(s)).
+     1>InitializeBuildStatus:
+         Creating "Lab1\StaticDebug\Lab1.unsuccessfulbuild" because "AlwaysCreate" was specified.
+       ClCompile:
+         C:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\bin\CL.exe /c /I..\..\..\HeaderFiles /I..\..\..\SharedFiles /I"C:\Users\Я\Desktop\ПАПС\Eco.Framework_20230409\Eco.Framework\Eco.Core1\SharedFiles" /I"C:\Users\Я\Desktop\ПАПС\Eco.Framework_20230409\Eco.Framework\Eco.InterfaceBus1\SharedFiles" /I"C:\Users\Я\Desktop\ПАПС\Eco.Framework_20230409\Eco.Framework\Eco.System1\SharedFiles" /I"C:\Users\Я\Desktop\ПАПС\Eco.Framework_20230409\Eco.Framework\Eco.MemoryManager1\SharedFiles" /I"C:\Users\Я\Desktop\ПАПС\Eco.Framework_20230409\Eco.Framework\Eco.FileSystemManagement1\SharedFiles" /I"C:\Users\Я\Desktop\ПАПС\Eco.Framework_20230409\Eco.Framework\Eco.List1\SharedFiles" /ZI /nologo /W3 /WX- /Od /Oy- /D WIN32 /D _DEBUG /D _WINDOWS /D ECO_WINDOWS /D ECO_WIN32 /D UGUID_UTILITY /D ECO_LIB /D _UNICODE /D UNICODE /Gm /EHsc /RTC1 /MTd /GS /fp:precise /Zc:wchar_t /Zc:forScope /Fo"Lab1\StaticDebug\\" /Fd"Lab1\StaticDebug\vc100.pdb" /Gz /TC /analyze- /errorReport:prompt ..\..\..\SourceFiles\CLab1.c ..\..\..\SourceFiles\CLab1Factory.c
+         CLab1Factory.c
+         CLab1.c
+     1>d:\projectspaps\lab1\sourcefiles\clab1.c(684): warning C4047: 'function' : 'IEcoConnectionPoint *' differs in levels of indirection from 'IEcoConnectionPointVTbl **'
+     1>d:\projectspaps\lab1\sourcefiles\clab1.c(684): warning C4024: 'createCEcoLab1EnumConnectionPoints' : different types for formal and actual parameter 2
+     1>d:\projectspaps\lab1\sourcefiles\clab1.c(708): warning C4047: 'function' : 'IEcoConnectionPoint *' differs in levels of indirection from 'IEcoConnectionPointVTbl **'
+     1>d:\projectspaps\lab1\sourcefiles\clab1.c(708): warning C4024: 'function through pointer' : different types for formal and actual parameter 1
+     1>d:\projectspaps\lab1\sourcefiles\clab1.c(709): warning C4047: '=' : 'IEcoConnectionPoint *' differs in levels of indirection from 'IEcoConnectionPointVTbl **'
+     1>d:\projectspaps\lab1\sourcefiles\clab1.c(758): warning C4047: 'function' : 'IEcoConnectionPointContainer *' differs in levels of indirection from 'IEcoConnectionPointContainerVTbl **'
+     1>d:\projectspaps\lab1\sourcefiles\clab1.c(758): warning C4024: 'createCEcoLab1ConnectionPoint' : different types for formal and actual parameter 2
+     1>d:\projectspaps\lab1\sourcefiles\clab1.c(885): warning C4028: formal parameter 1 different from declaration
+     1>d:\projectspaps\lab1\sourcefiles\clab1.c(886): warning C4028: formal parameter 1 different from declaration
+     1>d:\projectspaps\lab1\sourcefiles\clab1.c(887): warning C4028: formal parameter 1 different from declaration
+     1>d:\projectspaps\lab1\sourcefiles\clab1.c(888): warning C4028: formal parameter 1 different from declaration
+         Generating Code...
+     1>C:\Program Files (x86)\MSBuild\Microsoft.Cpp\v4.0\Microsoft.CppBuild.targets(1151,5): warning MSB8012: TargetPath(D:\ProjectsPAPS\Lab1\AssemblyFiles\Windows\VisualStudio_10\Lab1\StaticDebug\6A790BC01B17422E8EC49709230C1905.lib) does not match the Library's OutputFile property value (D:\ProjectsPAPS\Lab1\BuildFiles\Windows\x86\StaticDebug\6A790BC01B17422E8EC49709230C1905.lib). This may cause your project to build incorrectly. To correct this, please make sure that $(OutDir), $(TargetName) and $(TargetExt) property values match the value specified in %(Lib.OutputFile).
+       Lib:
+         C:\Program Files (x86)\Microsoft Visual Studio 10.0\VC\bin\Lib.exe /OUT:"..\..\..\BuildFiles\Windows\x86\StaticDebug\6A790BC01B17422E8EC49709230C1905.lib" /NOLOGO Lab1\StaticDebug\CEcoLab1ConnectionPoint.obj
+         Lab1\StaticDebug\CEcoLab1EnumConnectionPoints.obj
+         Lab1\StaticDebug\CEcoLab1EnumConnections.obj
+         Lab1\StaticDebug\CLab1.obj
+         Lab1\StaticDebug\CLab1Factory.obj
+         Lab1.vcxproj -> D:\ProjectsPAPS\Lab1\AssemblyFiles\Windows\VisualStudio_10\Lab1\StaticDebug\6A790BC01B17422E8EC49709230C1905.lib
+       FinalizeBuildStatus:
+         Deleting file "Lab1\StaticDebug\Lab1.unsuccessfulbuild".
+         Touching "Lab1\StaticDebug\Lab1.lastbuildstate".
+     1>Done Building Project "D:\ProjectsPAPS\Lab1\AssemblyFiles\Windows\VisualStudio_10\Lab1.vcxproj" (build target(s)).
+
+Build succeeded.
+
+Time Elapsed 00:00:02.28
